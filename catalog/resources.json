@@ -1,0 +1,44 @@
+[
+  {
+    "uri": "dawgy://state",
+    "name": "Live DAWgy Studio State",
+    "description": "Current track, slices, Fusion FX graph, DAW arrangement snapshot, and live transport/audioContext/renderCache diagnostics",
+    "mimeType": "application/json"
+  },
+  {
+    "uri": "dawgy://fx-catalog",
+    "name": "Fusion FX Node & Preset Catalog",
+    "description": "35 DSP FX node types, parameter ranges, and 14 presets",
+    "mimeType": "application/json"
+  },
+  {
+    "uri": "dawgy://agent-guide",
+    "name": "DAWgy Producer Field Guide",
+    "description": "Producer field guide (2.4.0): source comparison, session identity, safe edits, silent-clip diagnosis, scripting and verified delivery",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uri": "dawgy://tool-catalog",
+    "name": "Live MCP Tool Catalog",
+    "description": "Generated from the running server: every tool name and description, grouped by domain",
+    "mimeType": "application/json"
+  },
+  {
+    "uri": "dawgy://skills/dawgy-producer/SKILL.md",
+    "name": "DAWgy Producer Skill",
+    "description": "SEP-2640 Agent Skill package for the compact-first DAWgy MCP producer workflow",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uri": "dawgy://skills/dawgy-producer/references/agent-guide.md",
+    "name": "DAWgy Producer Field Guide",
+    "description": "Reference field guide for the dawgy-producer skill: routing, session identity, safe edits, silent clips, mixing and delivery",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uri": "dawgy://skills/dawgy-producer/references/actions.md",
+    "name": "DAWgy Action Directory",
+    "description": "365 action directory for the compact MCP profile: schema keys, selectors and declared required fields; inspect schema for live contracts",
+    "mimeType": "text/markdown"
+  }
+]

@@ -1,0 +1,5 @@
+# Add to ~/.codex/config.toml (OAuth 2.1 PKCE or bearer token)
+[mcp_servers.dawgy]
+url = "https://mcp.daw.gy"
+# Optional project-scoped key instead of OAuth:
+# bearer_token_env_var = "DAWGY_API_KEY"

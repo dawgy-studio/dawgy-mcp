@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "dawgy": {
+      "type": "http",
+      "url": "https://mcp.daw.gy",
+      "headers": {
+        "Authorization": "Bearer ${input:dawgy_api_key}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "dawgy_api_key",
+      "type": "promptString",
+      "description": "DAWgy project-scoped API key (dwg_...)",
+      "password": true
+    }
+  ]
+}

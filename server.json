@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.dawgy-studio/dawgy",
+  "description": "Local-first desktop and mobile browser DAW with free full-resolution WAV/FLAC/MIDI/DAWproject export and a hosted 18-tool compact MCP studio server (192 tools in expert profile).",
+  "version": "2.1.0",
+  "repository": {
+    "url": "https://github.com/dawgy-studio/dawgy-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://daw.gy/mcp",
+  "icons": [
+    {
+      "src": "https://mcp.daw.gy/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    },
+    {
+      "src": "https://mcp.daw.gy/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.daw.gy",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional project-scoped API key as Bearer dwg_... (scopes: read, jobs:write, tools:call). OAuth 2.1 with PKCE is supported automatically for clients that discover OAuth metadata.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

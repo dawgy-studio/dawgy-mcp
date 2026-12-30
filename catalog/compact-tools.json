@@ -1,0 +1,892 @@
+[
+  {
+    "name": "capabilities",
+    "description": "Start here. Read get and help topic quickstart, then inspect schema for the action index. Probe renderer and recovery before costly jobs. Help is available without a session.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "get",
+            "runtime",
+            "recovery",
+            "help"
+          ]
+        },
+        "sessionId": {},
+        "topic": {
+          "type": "string",
+          "enum": [
+            "quickstart",
+            "session-identity",
+            "audio-samples",
+            "script",
+            "notes-patterns",
+            "guitar-instruments",
+            "mixing-fx",
+            "export-delivery",
+            "recovery",
+            "glossary",
+            "migration"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "project",
+    "description": "List sessions before writes. Create fresh without sessionId and verify a new ID. Pin edits by session. Save named versions and confirm head, hash and playback on reopen. A save ID is not a session ID.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect",
+            "summary",
+            "sessions",
+            "list",
+            "saves",
+            "save",
+            "bind",
+            "open",
+            "delete",
+            "export",
+            "import",
+            "set_info",
+            "template",
+            "templates",
+            "create",
+            "demo",
+            "video_sync"
+          ]
+        },
+        "sessionId": {},
+        "revision": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "inspect",
+    "description": "Discover the action index with schema, then query the exact key for fields, units and examples. Read summary, ranges, state, automation, routing and diffs. Pair linear counts with compose pattern_get.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "state",
+            "summary",
+            "range",
+            "entity",
+            "diff",
+            "schema",
+            "automation",
+            "markers",
+            "patterns",
+            "scenes",
+            "launcher",
+            "samples",
+            "sample_analysis",
+            "library_stats",
+            "collections",
+            "similar",
+            "duplicates",
+            "sampler",
+            "sampler_mapping",
+            "track_samples",
+            "routing",
+            "mix",
+            "dynamics",
+            "score",
+            "surround",
+            "video",
+            "formats",
+            "layouts",
+            "loops",
+            "instruments",
+            "presets",
+            "grooves",
+            "fx",
+            "fx_mode",
+            "fx_stack",
+            "chord_track",
+            "tempo_map",
+            "templates",
+            "sessions"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "changesSinceRevision": {
+          "type": "integer"
+        },
+        "sinceRevision": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "maxBytes": {
+          "type": "integer"
+        },
+        "busId": {
+          "type": "string"
+        },
+        "nodeType": {
+          "type": "string"
+        },
+        "includeCatalog": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "validate",
+    "description": "Check project or proposed edits. Inspect errors and warnings separately from ok. Validation may pass on a silent arrangement. Probe expected-active tracks and the master with listen.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "project",
+            "proposed",
+            "check"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "operations": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "apply",
+    "description": "Group supported operations into revision-pinned transactions. Use mode validate before explicit commit. Check scope and resulting diff. On unsupported ops use the specialist schema. Script support is runtime dependent.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "operations",
+            "batch",
+            "script",
+            "track.add",
+            "track.create",
+            "track.update",
+            "track.remove",
+            "track.delete",
+            "track.duplicate",
+            "arrangement.set",
+            "sample.assign",
+            "clip.add",
+            "clip.sample.add",
+            "clip.pattern.add",
+            "asset.register_generated",
+            "marker.add",
+            "marker.remove",
+            "automation.set",
+            "automation.lane.set",
+            "automation.mode",
+            "mixer.strip",
+            "mix.route.set",
+            "master.strip",
+            "fx.add",
+            "fx.node.add",
+            "fx.node.update",
+            "fx.node.patch",
+            "fx.node.remove",
+            "fx.remove",
+            "fx.stack.set",
+            "sampler.mapping",
+            "tempo.set",
+            "time_signature.set",
+            "meter.set",
+            "project.meta",
+            "note.add",
+            "note.update",
+            "note.delete",
+            "note.scaleDuration",
+            "drum.hit",
+            "section.add",
+            "filter.set",
+            "chords.generate",
+            "chord.generate",
+            "note.quantize",
+            "note.humanize",
+            "note.expression",
+            "note.patch",
+            "fit_scale",
+            "groove.apply",
+            "pattern.set",
+            "project.info",
+            "select_track",
+            "copy.region",
+            "guitar.stroke.insert"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "operations": {},
+        "script": {
+          "type": "string"
+        },
+        "dryRun": {
+          "type": "boolean"
+        },
+        "planId": {
+          "type": "string"
+        },
+        "mode": {},
+        "existingLocks": {},
+        "enforceLocks": {
+          "type": "boolean"
+        },
+        "aliases": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "search_library",
+    "description": "Search by source role and contrast. Compare packs, instruments, presets, grooves and asset IDs. Check license and attribution before use. Local loops can be empty while bundled search succeeds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "search",
+            "packs",
+            "info",
+            "similar",
+            "duplicates",
+            "collections",
+            "stats",
+            "loops",
+            "instruments",
+            "presets",
+            "grooves",
+            "templates",
+            "controller_presets"
+          ]
+        },
+        "sessionId": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "audition",
+    "description": "Hear samples, slices and instruments before committing. Use compare for matched candidates. Inspect peak protection, achieved levels and tolerance. Lower the shared target when needed. Keep blind labels hidden.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "sample",
+            "instrument",
+            "slice",
+            "sequence",
+            "stop",
+            "pad",
+            "compare"
+          ]
+        },
+        "sessionId": {},
+        "revision": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "compose",
+    "description": "Work with reusable patterns, note and drum editing, chords, expression, guitar strokes and recipe preflight. Read pattern_get for active placements. Shared edits affect repeats. Duplicate for a local response.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "notes",
+            "drums",
+            "patch",
+            "chords",
+            "detect_chords",
+            "chord_track",
+            "chord_track_set",
+            "chord_set_save",
+            "arpeggiate",
+            "strum",
+            "guitar_stroke",
+            "guitar.stroke.insert",
+            "repeat",
+            "expression",
+            "fit_scale",
+            "drum_dynamics",
+            "pattern_content",
+            "pattern_get",
+            "pattern_create",
+            "pattern_duplicate",
+            "pattern_rename",
+            "pattern_delete",
+            "recipe"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "recipe": {},
+        "dryRun": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "arrange",
+    "description": "Place clips, sections and markers. Inspect tempo_map, meter, launcher and pattern state. Check exact beat bounds. An empty covering pattern can suppress linear audio. Protect existing placements before changes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "set",
+            "clip_add",
+            "clip_update",
+            "clip_remove",
+            "pattern_automation",
+            "add_sample_clip",
+            "marker_add",
+            "marker_remove",
+            "markers",
+            "time_signature",
+            "tempo_map",
+            "tempo_set",
+            "count_in",
+            "clip_fades",
+            "template",
+            "templates",
+            "copy_region",
+            "duplicate_track",
+            "scenes",
+            "scene_create",
+            "scene_update",
+            "scene_delete",
+            "scene_launch",
+            "scene_launch_slot",
+            "stop_clip",
+            "stop_all",
+            "launcher_quantize",
+            "follow_action",
+            "performance_mode",
+            "capture_scene",
+            "launcher_state",
+            "groove",
+            "video_sync"
+          ]
+        },
+        "sessionId": {},
+        "revision": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "edit",
+    "description": "Transform existing material with slicing, timing, groove, expression and region edits. Check whole-clip boundaries and local units. Use a reproducible seed when available and compare the original.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "patch",
+            "slice",
+            "slice_batch",
+            "slice_auto",
+            "speed",
+            "quantize",
+            "humanize",
+            "groove_apply",
+            "groove_extract",
+            "grooves",
+            "strum",
+            "repeat",
+            "arpeggiate",
+            "fit_scale",
+            "expression",
+            "set_clip_fades",
+            "track_add",
+            "track_update",
+            "track_remove",
+            "select_track",
+            "copy_region",
+            "import_midi",
+            "project_info",
+            "drum_dynamics",
+            "pattern_content"
+          ]
+        },
+        "sessionId": {},
+        "revision": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "sound_design",
+    "description": "Load or map assets, shape instruments and connect FX. Inspect dry and processed paths. Verify decoded audio, zones, mod destinations, bus choice and renderer support before building the arrangement.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "fx_stack_get",
+            "fx_stack_set",
+            "fx_mode",
+            "fx_engine",
+            "fx_preset",
+            "fx_node_add",
+            "fx_node_update",
+            "fx_node_patch",
+            "fx_node_remove",
+            "fx_connect",
+            "fx_bus_select",
+            "fx_bus_update",
+            "fx_bus_add",
+            "fx_bus_remove",
+            "mod_add",
+            "mod_update",
+            "mod_remove",
+            "sampler_mapping_get",
+            "sampler_mapping_set",
+            "sampler_mapping_import",
+            "track_samples",
+            "assign_sample",
+            "add_sample_clip",
+            "load_sample",
+            "load_loop",
+            "import_sample_audio",
+            "create_test_sample",
+            "isolate_stems",
+            "load_drum_kit",
+            "instruments",
+            "presets",
+            "instrument_set",
+            "instrument_preview",
+            "trigger_pad",
+            "interpret_phrase",
+            "inspect_performance",
+            "compare_interpretations",
+            "lock_performance_fields",
+            "set_expression_curve",
+            "list_expression_maps"
+          ]
+        },
+        "sessionId": {},
+        "revision": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "mix",
+    "description": "Balance, route and process channels, groups, VCAs, sends and master. Inspect routing, then use mix_report with render true for measured results. Compare at matched gain and check monitor controls.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "mix_report",
+            "channel_strip",
+            "master_strip",
+            "send_return",
+            "routing",
+            "dynamics",
+            "track_add",
+            "track_update",
+            "track_remove",
+            "track_duplicate",
+            "group_add",
+            "group_update",
+            "group_remove",
+            "vca_add",
+            "vca_update",
+            "vca_remove",
+            "route_set",
+            "route_remove",
+            "drum_output",
+            "snapshot_create",
+            "snapshot_recall",
+            "surround",
+            "surround_set",
+            "layouts"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "quality": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "standard",
+            "high",
+            "compact",
+            "studio",
+            "source-native"
+          ]
+        },
+        "sampleRate": {},
+        "mode": {},
+        "tailMode": {},
+        "parallel": {},
+        "analyze": {},
+        "sections": {},
+        "async": {},
+        "wait": {},
+        "format": {},
+        "includeData": {},
+        "download": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "automate",
+    "description": "Draw a lane for a section change or link macros and modulators for evolving tone. Inspect units and precedence first. Verify the movement in a rendered passage.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "get",
+            "set",
+            "mode",
+            "clip",
+            "macro_create",
+            "macro_set",
+            "macro_remove",
+            "route_set",
+            "route_remove",
+            "link",
+            "unlink",
+            "mod_add",
+            "mod_update",
+            "mod_remove",
+            "tempo_get",
+            "tempo_set"
+          ]
+        },
+        "sessionId": {},
+        "revision": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "listen",
+    "description": "Compare expected sound at the asset, track, bus and master. Request includeAudio to hear it. Check isSilent before interpreting tone. Use supported stereo quality for spatial decisions. Metrics alone cannot judge the hook.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "listen",
+            "range",
+            "arrangement",
+            "analyze",
+            "sample",
+            "instrument",
+            "slices",
+            "sample_analyze",
+            "sample_analysis",
+            "compare",
+            "dynamics",
+            "mix"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "quality": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "standard",
+            "high",
+            "compact",
+            "studio",
+            "source-native"
+          ]
+        },
+        "sampleRate": {},
+        "mode": {},
+        "tailMode": {},
+        "parallel": {},
+        "analyze": {},
+        "sections": {},
+        "async": {},
+        "wait": {},
+        "format": {},
+        "includeData": {},
+        "download": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "experiment",
+    "description": "Isolate a meaningful alternative against one base revision. Compare matched passages, inspect changes and promote only a verified improvement. Check base drift before promotion.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "variant",
+            "list",
+            "inspect",
+            "diff",
+            "compare",
+            "promote",
+            "discard",
+            "snapshot_create",
+            "snapshot_recall",
+            "render"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "operations": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "history",
+    "description": "Inspect versions and snapshots, compare or recover deliberately. Verify the selected scope before restore or import. Preserve active work and use project save for a named handoff.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "list",
+            "save",
+            "open",
+            "restore",
+            "delete",
+            "snapshot_create",
+            "snapshot_recall",
+            "compare",
+            "export",
+            "import"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "fromRevision": {
+          "type": "integer"
+        },
+        "toRevision": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "saveId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "render",
+    "description": "Compute scoped previews, masters and stems. Inspect status, quality, tails and cache before retrying. Cache progress does not establish export delivery.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "preview",
+            "range",
+            "status",
+            "render_mix",
+            "cancel",
+            "clear_cache",
+            "mode",
+            "freeze",
+            "unfreeze",
+            "slice",
+            "master",
+            "selection",
+            "stems",
+            "isolate_stems"
+          ]
+        },
+        "sessionId": {},
+        "revision": {},
+        "jobId": {
+          "type": "string"
+        },
+        "renderId": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "standard",
+            "high",
+            "compact",
+            "studio",
+            "source-native"
+          ]
+        },
+        "sampleRate": {},
+        "mode": {},
+        "tailMode": {},
+        "parallel": {},
+        "analyze": {},
+        "sections": {},
+        "async": {},
+        "wait": {},
+        "format": {},
+        "includeData": {},
+        "download": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  {
+    "name": "export",
+    "description": "Deliver audio, stems, scores, projects or interchange. Probe formats first. Verify revision, artifact or path, byte count, decoded sound and access. Use read_chunk for retrieved artifacts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "audio",
+            "stems",
+            "master",
+            "selection",
+            "project",
+            "daw",
+            "daw_import",
+            "midi",
+            "midi_import",
+            "score",
+            "analysis_midi",
+            "slice",
+            "multichannel",
+            "video_audio",
+            "formats",
+            "layouts",
+            "sampler_mapping",
+            "sampler_mapping_import",
+            "archive",
+            "read_chunk"
+          ]
+        },
+        "sessionId": {},
+        "revision": {}
+      },
+      "additionalProperties": true
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  }
+]

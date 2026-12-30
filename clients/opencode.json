@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "dawgy": {
+      "type": "remote",
+      "url": "https://mcp.daw.gy",
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "name": "sample-flip",
+    "description": "End-to-end AI producer workflow: find and load a licensed library sample or imported audio, slice it, build drums and bass, shape the FX chain, arrange and bounce.",
+    "arguments": [
+      {
+        "name": "style",
+        "description": "Target beat style (e.g. soul flip, boom-bap, trap, house)",
+        "required": true
+      },
+      {
+        "name": "vibe",
+        "description": "Optional mood or FX direction",
+        "required": false
+      }
+    ]
+  }
+]

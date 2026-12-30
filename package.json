@@ -1,0 +1,60 @@
+{
+  "name": "@dawgy-studio/mcp",
+  "version": "2.1.0",
+  "description": "Public MCP contract, Streamable HTTP client, registry manifest, and dawgy-producer Agent Skill for DAWgy Studio (https://mcp.daw.gy)",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://daw.gy/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dawgy-studio/dawgy-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dawgy-studio/dawgy-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "daw",
+    "music-production",
+    "audio",
+    "midi",
+    "web-audio",
+    "ai-agents",
+    "dawgy"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./client": {
+      "types": "./src/index.d.ts",
+      "import": "./examples/streamable-http-client/client.mjs"
+    },
+    "./catalog/manifest.json": "./catalog/manifest.json",
+    "./catalog/compact-tools.json": "./catalog/compact-tools.json",
+    "./catalog/tools.json": "./catalog/tools.json",
+    "./catalog/prompts.json": "./catalog/prompts.json",
+    "./catalog/resources.json": "./catalog/resources.json",
+    "./catalog/fx-catalog.json": "./catalog/fx-catalog.json",
+    "./server.json": "./server.json"
+  },
+  "files": [
+    "catalog",
+    "clients",
+    "examples/streamable-http-client",
+    "skills",
+    "src",
+    "server.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify:live": "node examples/streamable-http-client/verify-four-checks.mjs"
+  }
+}
