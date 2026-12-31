@@ -172,6 +172,20 @@ Check the target renderer first. An export can render internally. Avoid duplicat
 
 Record the goal, competing options, chosen action, why it earned the change, the observed result, the remaining limitation and the recoverable version. A useful note is “The wider candidate obscured the pickup at matched level. Kept the dry version and checked the transition in mono.” Use such a note only if the listening happened.
 
+## Play and phrase a part
+
+For recorded guitar, look up the sampled electric DI and nylon instruments with `sound_design.instruments`. On a synth track assigned to one of those instruments, use `compose.guitar_stroke` with a low-to-high fret array. Use null for a muted string. A downstroke starts on the lowest sounding string. Use `compose.strum` to spread existing chord notes by pitch. The stretch across a physical stroke and the gap between successive pitches use different fields.
+
+For a lead, `sound_design.interpret_phrase` offers editable performances from the same notes. Compare articulation, register, timing and how much air the player leaves. Apply a take through the track update contract where available. An active take can replace pattern playback. Read back the part, then audition it against the pocket.
+
+For drums, avoid counting a long row of rests. Use `compose({action:'drums',trackId,hitIndices:{lengthSteps:16,lanes:{kick:[0,10],snare:[4,12]}}})`. Choose a length that fits the session meter. An empty array clears that lane. Existing strings and grids remain available.
+
+## Learn from the listened comparisons
+
+- A picked guitar lead can have a stronger hook while a sparse strum gives the backing a more finished pocket. Try a believable stroke and a picked answer. Check the ending and the amount of room for a vocalist.
+- For a nocturnal brief, audition register, voicing, transient color and timing at the same level. Extra layers can make a minor-key part read brighter. A lower inversion or a softer attack is a useful comparison.
+- When the user invites a reimagining, compare a different pulse if it changes the feel. The slower trap rescue in our pilot felt more mature and distinctive to the listener. Preserve fixed tempo, vocal timing and sync constraints whenever those matter to the brief.
+
 ## Legacy Expert-Profile Migration
 
 The default compact profile is the supported onboarding surface. Legacy expert calls remain only as an explicit compatibility opt-in (`DAWGY_MCP_PROFILE=expert` on stdio, `?profile=expert` or `X-DAwgy-Profile: expert` on hosted HTTP, or `profile: 'expert'` in initialize) and emit a `DEPRECATED_TOOL` warning with replacement metadata. Ask `capabilities({action:"help",topic:"migration"})` for the structured legacy-to-compact map, and use `inspect({action:"schema",query})` for exact current contracts.

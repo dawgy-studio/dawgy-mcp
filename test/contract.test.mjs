@@ -75,6 +75,16 @@ test("catalog manifest and tool schemas are internally consistent", () => {
   }
 });
 
+test("public action registry documents the performance and drum contracts", () => {
+  const entries = JSON.parse(readFileSync(join(ROOT, "catalog/action-registry.json"), "utf8"));
+  const byKey = new Map(entries.map(entry => [entry.key, entry]));
+  assert.ok(byKey.get("compose.guitar_stroke")?.parameters.frets);
+  assert.ok(byKey.get("compose.strum")?.parameters.spreadSteps);
+  assert.ok(byKey.get("compose.drums")?.parameters.hitIndices);
+  assert.ok(byKey.has("sound_design.interpret_phrase"));
+  assert.ok(byKey.has("sound_design.compare_interpretations"));
+});
+
 test("dawgy-producer Agent Skill has valid frontmatter and production guidance", () => {
   const skill = readFileSync(join(ROOT, "skills/dawgy-producer/SKILL.md"), "utf8");
   assert.ok(skill.startsWith("---\n"), "SKILL.md must begin with YAML frontmatter");

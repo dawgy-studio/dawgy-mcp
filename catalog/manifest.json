@@ -1,7 +1,9 @@
 {
   "schemaVersion": 1,
+  "sourcePath": "src/mcp/dawgy-mcp-server.mjs",
   "sourceSha256": "8efc9996a5955bb137b51868854eb037b17e228942742341070f2bcaf7e0c3f7",
-  "actionRegistrySha256": "481700e8f357335e1cbb60688c54a702efa936ddcb7aaa51b6178bb64bb3132b",
+  "actionRegistryPath": "src/mcp/actionRegistry.mjs",
+  "actionRegistrySha256": "921897889116456dcdc3b7b013d53a3292eaa0e1b4dfb0531a6e5301cddda9c7",
   "actionRegistryCount": 365,
   "serverInfo": {
     "name": "dawgy-mcp",

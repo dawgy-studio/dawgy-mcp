@@ -67,6 +67,12 @@ Compare source → expected track window → bus → master with listen. Check a
 3. Render the requested scope, declare tails and verify time and sound. Use export for the deliverable, export read_chunk for artifact retrieval, and check bytes, container, duration and signal. Verify access before calling something shared. Keep private links private. Compact previews can be mono even when analysis was stereo.
 4. Return the playable result or the precise blocker, project name and version, format, credits, material assumptions and remaining concerns. Keep a brief decision record with the objective, alternatives, chosen change, heard result and verification. Avoid unsupported claims about commercial success.
 
+## Learn from the listened comparisons
+
+- A picked guitar lead can have a stronger hook while a sparse strum gives the backing a more finished pocket. Try a believable stroke and a picked answer. Check the ending and the amount of room for a vocalist.
+- For a nocturnal brief, audition register, voicing, transient color and timing at the same level. Extra layers can make a minor-key part read brighter. A lower inversion or a softer attack is a useful comparison.
+- When the user invites a reimagining, compare a different pulse if it changes the feel. The slower trap rescue in our pilot felt more mature and distinctive to the listener. Preserve fixed tempo, vocal timing and sync constraints whenever those matter to the brief.
+
 ## More guidance
 
 Read [the field guide](references/agent-guide.md) for concrete call sequences and [the action directory](references/actions.md) for the whole surface. When resources are unavailable, use capabilities help with session-identity, audio-samples, notes-patterns, guitar-instruments, mixing-fx, export-delivery, recovery, glossary or migration, plus the script topic for `apply.script`. Use inspect schema for current contracts.

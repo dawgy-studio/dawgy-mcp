@@ -40,6 +40,25 @@ Ready-to-use configs for Claude Code, Claude Desktop, Codex, Cursor, VS Code, an
 
 By default, `https://mcp.daw.gy` exposes **18 compact domain tools** (covering **365 actions**; **192 granular tools** are also documented in the expert profile). Every schema in [`catalog/`](./catalog) is machine-readable and tested in CI.
 
+### Guitar performance and sparse drum patterns
+
+Use `compose.guitar_stroke` on a guitar instrument track to write a physical stroke across a fret shape. Use `compose.strum` to roll existing chord notes by pitch. Hosted MCP also supports `sound_design.interpret_phrase` and `sound_design.compare_interpretations` for editable performance takes.
+
+```js
+compose({
+  action: "guitar_stroke", trackId: "guitar",
+  frets: [null, 0, 2, 2, 1, 0], strokeDirection: "down",
+  startStep: 0, durationSteps: 8, totalSpreadSteps: 0.5
+})
+compose({
+  action: "drums", trackId: "drums",
+  hitIndices: { lengthSteps: 16, lanes: { kick: [0, 10], snare: [4, 12] } }
+})
+```
+
+Use `inspect.schema` or the [action registry](catalog/action-registry.json) for the exact fields. The [producer field guide](catalog/agent-guide.md) covers when to strum, how to compare takes, and how to check their effect in the mix.
+
+
 | Tool | Purpose |
 | --- | --- |
 | `capabilities` | Probe active profile, available renderers (live tab vs. headless), and quickstart docs |
