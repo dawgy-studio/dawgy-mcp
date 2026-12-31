@@ -4,6 +4,7 @@ Public contract, registry manifest, Agent Skill, client configurations, and Stre
 
 - **Hosted MCP endpoint:** `https://mcp.daw.gy` (Streamable HTTP, OAuth 2.1 PKCE or `Bearer dwg_...` project keys)
 - **Full guide & interactive docs:** [daw.gy/mcp](https://daw.gy/mcp) · [daw.gy/guides/control-a-daw-with-mcp](https://daw.gy/guides/control-a-daw-with-mcp)
+- **DAW interchange guide:** [Move Ableton Live, FL Studio, REAPER, or stem ZIP projects into DAWgy Studio](https://daw.gy/dawproject-reaper)
 - **Free live-tab editing:** Connect an agent to any open cloud session in Chrome, Firefox, Edge, or Safari on desktop/mobile for free. **Pro** adds closed-tab headless cloud audio rendering and expanded compute.
 
 ---
